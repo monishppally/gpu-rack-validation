@@ -1,0 +1,42 @@
+{
+  "rack_id": "rack-degraded",
+  "seed": 2026,
+  "samples_per_phase": 8,
+  "policy": {
+    "expected_gpus": 4,
+    "expected_firmware": "sim-fw-1.4",
+    "min_link_width": 16,
+    "temperature_warn_c": 80,
+    "temperature_fail_c": 90,
+    "power_warn_w": 650,
+    "power_fail_w": 700,
+    "corrected_errors_fail": 10,
+    "throughput_warn_ratio": 0.9,
+    "throughput_fail_ratio": 0.75,
+    "reference_throughput": 1000,
+    "concurrency_warn_ratio": 0.85,
+    "concurrency_fail_ratio": 0.7,
+    "margin_warn_pct": 12,
+    "margin_fail_pct": 8
+  },
+  "nodes": [
+    {"id": "node-01", "gpu_count": 4, "firmware": "sim-fw-1.4", "link_width": 16, "faults": []},
+    {
+      "id": "node-02", "gpu_count": 4, "firmware": "sim-fw-1.4", "link_width": 16,
+      "faults": [{"kind": "thermal", "gpu": 1}, {"kind": "power", "gpu": 2}]
+    },
+    {
+      "id": "node-03", "gpu_count": 4, "firmware": "sim-fw-1.4", "link_width": 16,
+      "faults": [
+        {"kind": "link_width", "gpu": 0},
+        {"kind": "memory_errors", "gpu": 2},
+        {"kind": "throughput", "gpu": 3},
+        {"kind": "firmware", "gpu": 3}
+      ]
+    },
+    {
+      "id": "node-04", "gpu_count": 3, "firmware": "sim-fw-1.4", "link_width": 16,
+      "faults": [{"kind": "concurrency", "gpu": 0}, {"kind": "margin", "gpu": 1}]
+    }
+  ]
+}
